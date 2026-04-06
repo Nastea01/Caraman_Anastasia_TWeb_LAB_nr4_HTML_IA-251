@@ -1,0 +1,632 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Romane — Ronell</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body class="cat">
+  <header class="site-header">
+    <nav class="nav" aria-label="Navigație principală">
+
+      <a class="brand" href="#" aria-label="Ronell - pagina principală">
+        <span class="brand__r">R</span><span class="brand__rest">onell</span>
+      </a>
+
+      <form class="search" role="search" aria-label="Caută cărți">
+        <span class="search__icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path d="M10.5 3a7.5 7.5 0 1 0 4.78 13.29l4.21 4.21a1 1 0 0 0 1.42-1.42l-4.21-4.21A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+        </span>
+        <label class="sr-only" for="q">Căutare</label>
+        <input id="q" class="search__input" type="search" placeholder="Caută o carte, un autor, un gen..." autocomplete="off" />
+        <button class="btn btn--soft search__btn" type="submit">Caută</button>
+      </form>
+
+      <div class="nav__actions">
+        <button class="icon-btn" type="button" aria-label="Cont">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M12 12a4.5 4.5 0 1 0-4.5-4.5A4.5 4.5 0 0 0 12 12Zm0 2c-4.42 0-8 2.24-8 5a1 1 0 0 0 2 0c0-1.5 2.69-3 6-3s6 1.5 6 3a1 1 0 0 0 2 0c0-2.76-3.58-5-8-5Z"/></svg>
+        </button>
+
+        <button class="icon-btn" type="button" aria-label="Coș">
+          <svg viewBox="0 0 24 24" width="20" height="20"><path d="M8 7V6a4 4 0 0 1 8 0v1h3a1 1 0 0 1 1 1l-1.2 12a2 2 0 0 1-2 2H7.2a2 2 0 0 1-2-2L4 8a1 1 0 0 1 1-1h3Zm2 0h4V6a2 2 0 0 0-4 0v1Z"/></svg>
+          <span class="badge" aria-label="Produse în coș: 2">0</span>
+        </button>
+
+        <button class="burger" type="button" id="burger"
+          aria-label="Deschide meniul" aria-controls="mobileMenu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+
+      <ul class="nav-links" aria-label="Secțiuni">
+        <li><a href="#">Catalog</a></li>
+        <li><a href="#">Noutăți</a></li>
+        <li><a href="#">Reduceri</a></li>
+        <li><a href="#">Ediții cadou</a></li>
+        <li><a href="#contacte">Contacte</a></li>
+      </ul>
+
+      <aside class="mobile-menu" id="mobileMenu" aria-label="Meniu mobil" hidden>
+        <div class="mobile-menu__top">
+          <strong><span class="brand__r">R</span>onell</strong>
+          <button class="icon-btn" id="closeMenu" type="button" aria-label="Închide meniul">
+            <svg viewBox="0 0 24 24" width="20" height="20"><path d="M18.3 5.7a1 1 0 0 0-1.4 0L12 10.6 7.1 5.7a1 1 0 0 0-1.4 1.4l4.9 4.9-4.9 4.9a1 1 0 1 0 1.4 1.4l4.9-4.9 4.9 4.9a1 1 0 0 0 1.4-1.4L13.4 12l4.9-4.9a1 1 0 0 0 0-1.4Z"/></svg>
+          </button>
+        </div>
+
+        <div class="mobile-menu__search">
+          <label class="sr-only" for="mq">Căutare</label>
+          <input id="mq" type="search" placeholder="Caută..." />
+        </div>
+
+        <ul class="mobile-menu__links">
+          <li><a href="pages/romance.html">Romane</a></li>
+          <li><a href="pages/manga.html">Manga</a></li>
+          <li><a href="pages/copii.html">Cărți pentru copii</a></li>
+          <li><a href="pages/fantasy.html">Fantasy</a></li>
+          <li><a href="#contacte">Contacte</a></li>
+        </ul>
+
+        <div class="mobile-menu__cta">
+          <button class="btn btn--primary" type="button">Autentificare</button>
+          <button class="btn btn--soft" type="button">Deschide coșul</button>
+        </div>
+      </aside>
+    </nav>
+  </header>
+
+  <div class="cat-layout">
+    <!-- FILTERS -->
+    <aside class="filters" id="filters">
+      <div class="filters__head">
+        <h2>Filtre</h2>
+        <button class="icon-btn filters__close" id="filtersClose" type="button" aria-label="Închide filtre">✕</button>
+      </div>
+
+      <section class="fbox" aria-label="Filtru preț">
+        <h3>Preț</h3>
+        <div class="range">
+          <label class="muted" for="minPrice">De la</label>
+          <input id="minPrice" type="number" value="0" min="0" step="1" />
+          <span class="muted">lei</span>
+        </div>
+        <div class="range">
+          <label class="muted" for="maxPrice">Până la</label>
+          <input id="maxPrice" type="number" value="1000" min="0" step="1" />
+          <span class="muted">lei</span>
+        </div>
+        <button class="btn btn--primary fbtn" id="applyPrice" type="button">Aplică</button>
+      </section>
+
+      <section class="fbox" aria-label="Filtru autor">
+        <h3>Autor</h3>
+        <div class="checks" id="authorChecks">
+          <label class="check"><input type="checkbox" value="Jane Austen"> <span>Jane Austen</span></label>
+          <label class="check"><input type="checkbox" value="George Orwell"> <span>George Orwell</span></label>
+          <label class="check"><input type="checkbox" value="Harper Lee"> <span>Harper Lee</span></label>
+          <label class="check"><input type="checkbox" value="F. Scott Fitzgerald"> <span>F. Scott Fitzgerald</span></label>
+        </div>
+      </section>
+
+      <section class="fbox" aria-label="Filtru editură">
+        <h3>Editură</h3>
+        <div class="checks" id="publisherChecks">
+          <label class="check"><input type="checkbox" value="Penguin"> <span>Penguin</span></label>
+          <label class="check"><input type="checkbox" value="Vintage"> <span>Vintage</span></label>
+          <label class="check"><input type="checkbox" value="Random House"> <span>Random House</span></label>
+          <label class="check"><input type="checkbox" value="HarperPerennial"> <span>HarperPerennial</span></label>
+        </div>
+      </section>
+
+      <div class="filters__bottom">
+        <button class="btn btn--soft" id="resetFilters" type="button">Resetează</button>
+      </div>
+
+      <p class="filters__note">Livrare gratis: 400 lei Chișinău / 700 lei Moldova</p>
+    </aside>
+    <main class="cat-main">
+      <div class="cat-head">
+        <div>
+          <h1>Romane</h1>
+          <p>Selecții aerate, descrieri calde și ediții atent alese.</p>
+        </div>
+
+        <div class="sort">
+          <label class="muted" for="sortBy">Sortează:</label>
+          <select id="sortBy">
+            <option value="reco">Recomandate</option>
+            <option value="price-asc">Preț ↑</option>
+            <option value="price-desc">Preț ↓</option>
+            <option value="title-asc">Titlu A→Z</option>
+          </select>
+        </div>
+      </div>
+
+      <section class="cat-grid" id="grid">
+        <article class="pcard" data-title="Pride and Prejudice" data-price="179" data-author="Jane Austen" data-publisher="Penguin">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780141439518-L.jpg"
+              alt="Coperta Pride and Prejudice"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">Pride and Prejudice</h3>
+          <p class="pcard__meta">Roman • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">179 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="1984" data-price="169" data-author="George Orwell" data-publisher="Penguin">
+          <div class="ribbon">Top</div>
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+              alt="Coperta 1984"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">1984</h3>
+          <p class="pcard__meta">Roman • distopie</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">169 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+      </article>
+      <article class="pcard" data-title="1984" data-price="169" data-author="George Orwell" data-publisher="Penguin">
+        <div class="ribbon">Top</div>
+        <div class="pcard__cover is-img">
+          <img
+            src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+            alt="Coperta 1984"
+            loading="lazy"
+            onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+          />
+        </div>
+        <h3 class="pcard__title">1984</h3>
+        <p class="pcard__meta">Roman • distopie</p>
+        <div class="pcard__bottom">
+          <strong class="pcard__price">169 lei</strong>
+          <button class="mini-btn" type="button">În coș</button>
+        </div>
+      </article>
+    </article>
+    <article class="pcard" data-title="1984" data-price="169" data-author="George Orwell" data-publisher="Penguin">
+      <div class="ribbon">Top</div>
+      <div class="pcard__cover is-img">
+        <img
+          src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+          alt="Coperta 1984"
+          loading="lazy"
+          onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+        />
+      </div>
+      <h3 class="pcard__title">1984</h3>
+      <p class="pcard__meta">Roman • distopie</p>
+      <div class="pcard__bottom">
+        <strong class="pcard__price">169 lei</strong>
+        <button class="mini-btn" type="button">În coș</button>
+      </div>
+    </article>
+  </article>
+  <article class="pcard" data-title="1984" data-price="169" data-author="George Orwell" data-publisher="Penguin">
+    <div class="ribbon">Top</div>
+    <div class="pcard__cover is-img">
+      <img
+        src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+        alt="Coperta 1984"
+        loading="lazy"
+        onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+      />
+    </div>
+    <h3 class="pcard__title">1984</h3>
+    <p class="pcard__meta">Roman • distopie</p>
+    <div class="pcard__bottom">
+      <strong class="pcard__price">169 lei</strong>
+      <button class="mini-btn" type="button">În coș</button>
+    </div>
+  </article>
+</article>
+<article class="pcard" data-title="1984" data-price="169" data-author="George Orwell" data-publisher="Penguin">
+  <div class="ribbon">Top</div>
+  <div class="pcard__cover is-img">
+    <img
+      src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+      alt="Coperta 1984"
+      loading="lazy"
+      onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+    />
+  </div>
+  <h3 class="pcard__title">1984</h3>
+  <p class="pcard__meta">Roman • distopie</p>
+  <div class="pcard__bottom">
+    <strong class="pcard__price">169 lei</strong>
+    <button class="mini-btn" type="button">În coș</button>
+  </div>
+</article>
+</article>
+<article class="pcard" data-title="1984" data-price="169" data-author="George Orwell" data-publisher="Penguin">
+  <div class="ribbon">Top</div>
+  <div class="pcard__cover is-img">
+    <img
+      src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+      alt="Coperta 1984"
+      loading="lazy"
+      onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+    />
+  </div>
+  <h3 class="pcard__title">1984</h3>
+  <p class="pcard__meta">Roman • distopie</p>
+  <div class="pcard__bottom">
+    <strong class="pcard__price">169 lei</strong>
+    <button class="mini-btn" type="button">În coș</button>
+  </div>
+</article>
+</article>
+<article class="pcard" data-title="1984" data-price="169" data-author="George Orwell" data-publisher="Penguin">
+  <div class="ribbon">Top</div>
+  <div class="pcard__cover is-img">
+    <img
+      src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+      alt="Coperta 1984"
+      loading="lazy"
+      onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+    />
+  </div>
+  <h3 class="pcard__title">1984</h3>
+  <p class="pcard__meta">Roman • distopie</p>
+  <div class="pcard__bottom">
+    <strong class="pcard__price">169 lei</strong>
+    <button class="mini-btn" type="button">În coș</button>
+  </div>
+</article>
+</article>
+<article class="pcard" data-title="1984" data-price="169" data-author="George Orwell" data-publisher="Penguin">
+  <div class="ribbon">Top</div>
+  <div class="pcard__cover is-img">
+    <img
+      src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+      alt="Coperta 1984"
+      loading="lazy"
+      onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+    />
+  </div>
+  <h3 class="pcard__title">1984</h3>
+  <p class="pcard__meta">Roman • distopie</p>
+  <div class="pcard__bottom">
+    <strong class="pcard__price">169 lei</strong>
+    <button class="mini-btn" type="button">În coș</button>
+  </div>
+</article>
+</article>
+<article class="pcard" data-title="1984" data-price="169" data-author="George Orwell" data-publisher="Penguin">
+  <div class="ribbon">Top</div>
+  <div class="pcard__cover is-img">
+    <img
+      src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+      alt="Coperta 1984"
+      loading="lazy"
+      onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+    />
+  </div>
+  <h3 class="pcard__title">1984</h3>
+  <p class="pcard__meta">Roman • distopie</p>
+  <div class="pcard__bottom">
+    <strong class="pcard__price">169 lei</strong>
+    <button class="mini-btn" type="button">În coș</button>
+  </div>
+</article>
+</article>
+<article class="pcard" data-title="1984" data-price="169" data-author="George Orwell" data-publisher="Penguin">
+  <div class="ribbon">Top</div>
+  <div class="pcard__cover is-img">
+    <img
+      src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+      alt="Coperta 1984"
+      loading="lazy"
+      onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+    />
+  </div>
+  <h3 class="pcard__title">1984</h3>
+  <p class="pcard__meta">Roman • distopie</p>
+  <div class="pcard__bottom">
+    <strong class="pcard__price">169 lei</strong>
+    <button class="mini-btn" type="button">În coș</button>
+  </div>
+</article>
+</article>
+<article class="pcard" data-title="1984" data-price="169" data-author="George Orwell" data-publisher="Penguin">
+  <div class="ribbon">Top</div>
+  <div class="pcard__cover is-img">
+    <img
+      src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+      alt="Coperta 1984"
+      loading="lazy"
+      onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+    />
+  </div>
+  <h3 class="pcard__title">1984</h3>
+  <p class="pcard__meta">Roman • distopie</p>
+  <div class="pcard__bottom">
+    <strong class="pcard__price">169 lei</strong>
+    <button class="mini-btn" type="button">În coș</button>
+  </div>
+</article>
+</article>
+<article class="pcard" data-title="1984" data-price="169" data-author="George Orwell" data-publisher="Penguin">
+  <div class="ribbon">Top</div>
+  <div class="pcard__cover is-img">
+    <img
+      src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+      alt="Coperta 1984"
+      loading="lazy"
+      onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+    />
+  </div>
+  <h3 class="pcard__title">1984</h3>
+  <p class="pcard__meta">Roman • distopie</p>
+  <div class="pcard__bottom">
+    <strong class="pcard__price">169 lei</strong>
+    <button class="mini-btn" type="button">În coș</button>
+  </div>
+</article>
+</article>
+<article class="pcard" data-title="1984" data-price="169" data-author="George Orwell" data-publisher="Penguin">
+  <div class="ribbon">Top</div>
+  <div class="pcard__cover is-img">
+    <img
+      src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+      alt="Coperta 1984"
+      loading="lazy"
+      onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+    />
+  </div>
+  <h3 class="pcard__title">1984</h3>
+  <p class="pcard__meta">Roman • distopie</p>
+  <div class="pcard__bottom">
+    <strong class="pcard__price">169 lei</strong>
+    <button class="mini-btn" type="button">În coș</button>
+  </div>
+</article>
+</article>
+<article class="pcard" data-title="1984" data-price="169" data-author="George Orwell" data-publisher="Penguin">
+  <div class="ribbon">Top</div>
+  <div class="pcard__cover is-img">
+    <img
+      src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+      alt="Coperta 1984"
+      loading="lazy"
+      onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+    />
+  </div>
+  <h3 class="pcard__title">1984</h3>
+  <p class="pcard__meta">Roman • distopie</p>
+  <div class="pcard__bottom">
+    <strong class="pcard__price">169 lei</strong>
+    <button class="mini-btn" type="button">În coș</button>
+  </div>
+</article>
+</article>
+<article class="pcard" data-title="1984" data-price="169" data-author="George Orwell" data-publisher="Penguin">
+  <div class="ribbon">Top</div>
+  <div class="pcard__cover is-img">
+    <img
+      src="https://covers.openlibrary.org/b/isbn/9780451524935-L.jpg"
+      alt="Coperta 1984"
+      loading="lazy"
+      onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+    />
+  </div>
+  <h3 class="pcard__title">1984</h3>
+  <p class="pcard__meta">Roman • distopie</p>
+  <div class="pcard__bottom">
+    <strong class="pcard__price">169 lei</strong>
+    <button class="mini-btn" type="button">În coș</button>
+  </div>
+</article>
+
+        <article class="pcard" data-title="To Kill a Mockingbird" data-price="199" data-author="Harper Lee" data-publisher="HarperPerennial">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780061120084-L.jpg"
+              alt="Coperta To Kill a Mockingbird"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">To Kill a Mockingbird</h3>
+          <p class="pcard__meta">Roman • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">199 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+
+        <!-- The Great Gatsby -->
+        <article class="pcard" data-title="The Great Gatsby" data-price="189" data-author="F. Scott Fitzgerald" data-publisher="Vintage">
+          <div class="ribbon">-10%</div>
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780743273565-L.jpg"
+              alt="Coperta The Great Gatsby"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Great Gatsby</h3>
+          <p class="pcard__meta">Roman • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">189 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Catcher in the Rye" data-price="209" data-author="J. D. Salinger" data-publisher="Random House">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780316769488-L.jpg"
+              alt="Coperta The Catcher in the Rye"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Catcher in the Rye</h3>
+          <p class="pcard__meta">Roman • modern</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">209 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="Little Women" data-price="179" data-author="Louisa May Alcott" data-publisher="Penguin">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780147514011-L.jpg"
+              alt="Coperta Little Women"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">Little Women</h3>
+          <p class="pcard__meta">Roman • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">179 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+      </section>
+      <footer class="footer">
+        <div class="wide footer__row">
+          <div>
+            <strong><span class="brand__r">R</span>onell</strong>
+            <p class="muted">Your Favourite Book Store</p>
+          </div>
+          <div class="footer__links">
+            <a href="#">Livrare</a>
+            <a href="#">Plată</a>
+            <li><a href="#contacte">Contacte</a></li>
+          </div>
+        </div>
+      </footer>
+      
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <script>
+    const filters = document.getElementById('filters');
+    const overlay = document.getElementById('overlay');
+    const openBtn = document.getElementById('filtersOpen');
+    const closeBtn = document.getElementById('filtersClose');
+  
+    function openFilters(){
+      filters.classList.add('is-open');
+      overlay.hidden = false;
+      requestAnimationFrame(() => overlay.classList.add('is-open'));
+      document.body.style.overflow = 'hidden';
+      document.body.style.paddingRight =
+        (window.innerWidth - document.documentElement.clientWidth) + 'px';
+    }
+  
+    function closeFilters(){
+      filters.classList.remove('is-open');
+      overlay.classList.remove('is-open');
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+      setTimeout(() => overlay.hidden = true, 180);
+    }
+  
+    if (openBtn) openBtn.addEventListener('click', openFilters);
+    if (closeBtn) closeBtn.addEventListener('click', closeFilters);
+    if (overlay) overlay.addEventListener('click', closeFilters);
+  
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeFilters();
+    });
+  
+    const grid = document.getElementById('grid');
+    const cards = Array.from(grid.querySelectorAll('.pcard'));
+    const minPrice = document.getElementById('minPrice');
+    const maxPrice = document.getElementById('maxPrice');
+    const applyPrice = document.getElementById('applyPrice');
+    const reset = document.getElementById('resetFilters');
+    const authorChecks = document.getElementById('authorChecks');
+    const publisherChecks = document.getElementById('publisherChecks');
+    const q = document.getElementById('q');
+  
+    function getChecked(container){
+      return Array.from(container.querySelectorAll('input:checked')).map(i => i.value);
+    }
+  
+    function applyAll(){
+      const min = Number(minPrice.value || 0);
+      const max = Number(maxPrice.value || 999999);
+      const authors = getChecked(authorChecks);
+      const pubs = getChecked(publisherChecks);
+      const query = (q.value || '').trim().toLowerCase();
+  
+      cards.forEach(card => {
+        const price = Number(card.dataset.price || 0);
+        const author = card.dataset.author || '';
+        const pub = card.dataset.publisher || '';
+        const title = (card.dataset.title || '').toLowerCase();
+  
+        const okPrice = price >= min && price <= max;
+        const okAuthor = authors.length === 0 || authors.includes(author);
+        const okPub = pubs.length === 0 || pubs.includes(pub);
+        const okQ = !query || title.includes(query) || author.toLowerCase().includes(query);
+  
+        card.style.display = (okPrice && okAuthor && okPub && okQ) ? '' : 'none';
+      });
+    }
+  
+    applyPrice.addEventListener('click', applyAll);
+    authorChecks.addEventListener('change', applyAll);
+    publisherChecks.addEventListener('change', applyAll);
+    q.addEventListener('input', applyAll);
+  
+    reset.addEventListener('click', () => {
+      minPrice.value = 0;
+      maxPrice.value = 1000;
+      authorChecks.querySelectorAll('input').forEach(i => i.checked = false);
+      publisherChecks.querySelectorAll('input').forEach(i => i.checked = false);
+      q.value = '';
+      applyAll();
+    });
+  
+    const sortBy = document.getElementById('sortBy');
+  
+    function sortCards(){
+      const mode = sortBy.value;
+      const visible = cards.filter(c => c.style.display !== 'none');
+  
+      const sorted = visible.slice().sort((a, b) => {
+        const pa = Number(a.dataset.price || 0);
+        const pb = Number(b.dataset.price || 0);
+        const ta = (a.dataset.title || '').toLowerCase();
+        const tb = (b.dataset.title || '').toLowerCase();
+  
+        if (mode === 'price-asc') return pa - pb;
+        if (mode === 'price-desc') return pb - pa;
+        if (mode === 'title-asc') return ta.localeCompare(tb);
+        return 0;
+      });
+  
+      sorted.forEach(el => grid.appendChild(el));
+    }
+  
+    sortBy.addEventListener('change', sortCards);
+    applyAll();
+  </script>
+</body>
+</html>

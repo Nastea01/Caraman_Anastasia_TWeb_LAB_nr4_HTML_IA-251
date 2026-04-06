@@ -1,0 +1,20 @@
+[
+    {
+        "id": 1775461211,
+        "name": "Caraman",
+        "surname": "Anastasia",
+        "email": "nasteac13@gmail.com",
+        "phone": "+37360850222",
+        "password": "$2y$10$22hvIC01\/a.73KX\/dRhem.tGXoRieUhmtxNYr.F7633GEd3I3dtm6",
+        "registered_at": "06.04.2026 09:40:11"
+    },
+    {
+        "id": 1775462024,
+        "name": "Ipate",
+        "surname": "Valeria",
+        "email": "valeria@gmail.com",
+        "phone": "+37360956789",
+        "password": "$2y$10$GT6Tee\/JBWiZDFJiMhqEjOB9M6KmhhWDVo\/dyqJX4A2YGazsLCzR2",
+        "registered_at": "06.04.2026 09:53:44"
+    }
+]

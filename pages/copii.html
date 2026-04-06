@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cărți pentru copii — Ronell</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body class="cat">
+  <header class="cat-top">
+    <a class="brand" href="../index.html" aria-label="Ronell - acasă">
+      <span class="brand__r">R</span><span class="brand__rest">onell</span>
+    </a>
+
+    <form class="search search--tight" role="search" aria-label="Caută">
+      <span class="search__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M10.5 3a7.5 7.5 0 1 0 4.78 13.29l4.21 4.21a1 1 0 0 0 1.42-1.42l-4.21-4.21A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+      </span>
+      <input id="q" class="search__input" type="search" placeholder="Caută în cărți pentru copii..." />
+      <button class="btn btn--soft search__btn" type="submit">Caută</button>
+    </form>
+
+    <div class="cat-top__actions">
+      <button class="icon-btn" type="button" aria-label="Cont">👤</button>
+      <button class="icon-btn" type="button" aria-label="Favorite">♡</button>
+      <button class="icon-btn" type="button" aria-label="Coș">👜 <span class="badge">0</span></button>
+
+      <button class="burger2" id="filtersOpen" type="button" aria-label="Filtre">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="cat-layout">
+
+    <aside class="filters" id="filters">
+      <div class="filters__head">
+        <h2>Filtre</h2>
+        <button class="icon-btn filters__close" id="filtersClose" type="button" aria-label="Închide filtre">✕</button>
+      </div>
+
+      <section class="fbox" aria-label="Filtru preț">
+        <h3>Preț</h3>
+        <div class="range">
+          <label class="muted" for="minPrice">De la</label>
+          <input id="minPrice" type="number" value="0" min="0" step="1" />
+          <span class="muted">lei</span>
+        </div>
+        <div class="range">
+          <label class="muted" for="maxPrice">Până la</label>
+          <input id="maxPrice" type="number" value="1000" min="0" step="1" />
+          <span class="muted">lei</span>
+        </div>
+        <button class="btn btn--primary fbtn" id="applyPrice" type="button">Aplică</button>
+      </section>
+
+      <section class="fbox" aria-label="Filtru autor">
+        <h3>Autor</h3>
+        <div class="checks" id="authorChecks">
+          <label class="check"><input type="checkbox" value="Dr. Seuss"> <span>Dr. Seuss</span></label>
+          <label class="check"><input type="checkbox" value="Roald Dahl"> <span>Roald Dahl</span></label>
+          <label class="check"><input type="checkbox" value="Beatrix Potter"> <span>Beatrix Potter</span></label>
+          <label class="check"><input type="checkbox" value="Antoine de Saint-Exupéry"> <span>Antoine de Saint-Exupéry</span></label>
+        </div>
+      </section>
+
+      <section class="fbox" aria-label="Filtru editură">
+        <h3>Editură</h3>
+        <div class="checks" id="publisherChecks">
+          <label class="check"><input type="checkbox" value="HarperCollins"> <span>HarperCollins</span></label>
+          <label class="check"><input type="checkbox" value="Puffin"> <span>Puffin</span></label>
+          <label class="check"><input type="checkbox" value="Egmont"> <span>Egmont</span></label>
+          <label class="check"><input type="checkbox" value="Penguin"> <span>Penguin</span></label>
+        </div>
+      </section>
+
+      <section class="fbox" aria-label="Filtru vârstă">
+        <h3>Vârstă</h3>
+        <div class="checks" id="ageChecks">
+          <label class="check"><input type="checkbox" value="2-4"> <span>2–4 ani</span></label>
+          <label class="check"><input type="checkbox" value="5-7"> <span>5–7 ani</span></label>
+          <label class="check"><input type="checkbox" value="8-10"> <span>8–10 ani</span></label>
+          <label class="check"><input type="checkbox" value="11+"> <span>11+ ani</span></label>
+        </div>
+      </section>
+
+      <div class="filters__bottom">
+        <button class="btn btn--soft" id="resetFilters" type="button">Resetează</button>
+      </div>
+
+      <p class="filters__note">Livrare gratis: 400 lei Chișinău / 700 lei Moldova</p>
+    </aside>
+
+    <main class="cat-main">
+      <div class="cat-head">
+        <div>
+          <h1>Cărți pentru copii</h1>
+          <p>Povești blânde, aventuri colorate și ediții care se îndrăgesc ușor.</p>
+        </div>
+
+        <div class="sort">
+          <label class="muted" for="sortBy">Sortează:</label>
+          <select id="sortBy">
+            <option value="reco">Recomandate</option>
+            <option value="price-asc">Preț ↑</option>
+            <option value="price-desc">Preț ↓</option>
+            <option value="title-asc">Titlu A→Z</option>
+          </select>
+        </div>
+      </div>
+
+      <section class="cat-grid" id="grid">
+        <article class="pcard" data-title="The Very Hungry Caterpillar" data-price="159" data-author="Eric Carle" data-publisher="Penguin" data-age="2-4">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780399226908-L.jpg"
+              alt="Coperta The Very Hungry Caterpillar"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Very Hungry Caterpillar</h3>
+          <p class="pcard__meta">Copii • 2–4 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">159 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Very Hungry Caterpillar" data-price="159" data-author="Eric Carle" data-publisher="Penguin" data-age="2-4">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780399226908-L.jpg"
+              alt="Coperta The Very Hungry Caterpillar"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Very Hungry Caterpillar</h3>
+          <p class="pcard__meta">Copii • 2–4 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">159 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Very Hungry Caterpillar" data-price="159" data-author="Eric Carle" data-publisher="Penguin" data-age="2-4">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780399226908-L.jpg"
+              alt="Coperta The Very Hungry Caterpillar"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Very Hungry Caterpillar</h3>
+          <p class="pcard__meta">Copii • 2–4 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">159 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Very Hungry Caterpillar" data-price="159" data-author="Eric Carle" data-publisher="Penguin" data-age="2-4">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780399226908-L.jpg"
+              alt="Coperta The Very Hungry Caterpillar"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Very Hungry Caterpillar</h3>
+          <p class="pcard__meta">Copii • 2–4 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">159 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Very Hungry Caterpillar" data-price="159" data-author="Eric Carle" data-publisher="Penguin" data-age="2-4">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780399226908-L.jpg"
+              alt="Coperta The Very Hungry Caterpillar"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Very Hungry Caterpillar</h3>
+          <p class="pcard__meta">Copii • 2–4 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">159 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Very Hungry Caterpillar" data-price="159" data-author="Eric Carle" data-publisher="Penguin" data-age="2-4">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780399226908-L.jpg"
+              alt="Coperta The Very Hungry Caterpillar"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Very Hungry Caterpillar</h3>
+          <p class="pcard__meta">Copii • 2–4 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">159 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Very Hungry Caterpillar" data-price="159" data-author="Eric Carle" data-publisher="Penguin" data-age="2-4">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780399226908-L.jpg"
+              alt="Coperta The Very Hungry Caterpillar"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Very Hungry Caterpillar</h3>
+          <p class="pcard__meta">Copii • 2–4 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">159 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Very Hungry Caterpillar" data-price="159" data-author="Eric Carle" data-publisher="Penguin" data-age="2-4">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780399226908-L.jpg"
+              alt="Coperta The Very Hungry Caterpillar"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Very Hungry Caterpillar</h3>
+          <p class="pcard__meta">Copii • 2–4 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">159 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Very Hungry Caterpillar" data-price="159" data-author="Eric Carle" data-publisher="Penguin" data-age="2-4">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780399226908-L.jpg"
+              alt="Coperta The Very Hungry Caterpillar"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Very Hungry Caterpillar</h3>
+          <p class="pcard__meta">Copii • 2–4 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">159 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Very Hungry Caterpillar" data-price="159" data-author="Eric Carle" data-publisher="Penguin" data-age="2-4">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780399226908-L.jpg"
+              alt="Coperta The Very Hungry Caterpillar"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Very Hungry Caterpillar</h3>
+          <p class="pcard__meta">Copii • 2–4 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">159 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Very Hungry Caterpillar" data-price="159" data-author="Eric Carle" data-publisher="Penguin" data-age="2-4">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780399226908-L.jpg"
+              alt="Coperta The Very Hungry Caterpillar"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Very Hungry Caterpillar</h3>
+          <p class="pcard__meta">Copii • 2–4 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">159 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Very Hungry Caterpillar" data-price="159" data-author="Eric Carle" data-publisher="Penguin" data-age="2-4">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780399226908-L.jpg"
+              alt="Coperta The Very Hungry Caterpillar"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Very Hungry Caterpillar</h3>
+          <p class="pcard__meta">Copii • 2–4 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">159 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Cat in the Hat" data-price="149" data-author="Dr. Seuss" data-publisher="HarperCollins" data-age="5-7">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780394800011-L.jpg"
+              alt="Coperta The Cat in the Hat"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Cat in the Hat</h3>
+          <p class="pcard__meta">Copii • 5–7 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">149 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Cat in the Hat" data-price="149" data-author="Dr. Seuss" data-publisher="HarperCollins" data-age="5-7">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780394800011-L.jpg"
+              alt="Coperta The Cat in the Hat"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Cat in the Hat</h3>
+          <p class="pcard__meta">Copii • 5–7 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">149 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Cat in the Hat" data-price="149" data-author="Dr. Seuss" data-publisher="HarperCollins" data-age="5-7">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780394800011-L.jpg"
+              alt="Coperta The Cat in the Hat"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Cat in the Hat</h3>
+          <p class="pcard__meta">Copii • 5–7 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">149 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+
+        <article class="pcard" data-title="The Cat in the Hat" data-price="149" data-author="Dr. Seuss" data-publisher="HarperCollins" data-age="5-7">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780394800011-L.jpg"
+              alt="Coperta The Cat in the Hat"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Cat in the Hat</h3>
+          <p class="pcard__meta">Copii • 5–7 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">149 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+
+        <article class="pcard" data-title="Plants" data-price="189" data-author="Roald Dahl" data-publisher="Puffin" data-age="8-10">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://www.parent.com/cdn/shop/articles/2559484668_17551278.jpg?v=1608217090&width=2048"
+              alt="Coperta Plants"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">Plants</h3>
+          <p class="pcard__meta">Copii • 8–10 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">189 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+
+        <article class="pcard" data-title="Charlie and the Chocolate Factory" data-price="199" data-author="Roald Dahl" data-publisher="Puffin" data-age="8-10">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780142410318-L.jpg"
+              alt="Coperta Charlie and the Chocolate Factory"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">Charlie and the Chocolate Factory</h3>
+          <p class="pcard__meta">Copii • 8–10 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">199 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+
+        <article class="pcard" data-title="The Tale of Peter Rabbit" data-price="139" data-author="Beatrix Potter" data-publisher="Penguin" data-age="2-4">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780723247708-L.jpg"
+              alt="Coperta The Tale of Peter Rabbit"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Tale of Peter Rabbit</h3>
+          <p class="pcard__meta">Copii • 2–4 ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">139 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+
+        <article class="pcard" data-title="The Little Prince" data-price="179" data-author="Antoine de Saint-Exupéry" data-publisher="Egmont" data-age="11+">
+          <div class="ribbon">Top</div>
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780156012195-L.jpg"
+              alt="Coperta The Little Prince"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Little Prince</h3>
+          <p class="pcard__meta">Copii • 11+ ani</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">179 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+      </section>
+
+      <footer class="cat-footer">
+        <span><strong><span class="brand__r">R</span>onell</strong> — spațiu delicat pentru lectură.</span>
+        <span class="muted">© 2026</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <script>
+    // mobile filters open/close
+    const filters = document.getElementById('filters');
+    const overlay = document.getElementById('overlay');
+    const openBtn = document.getElementById('filtersOpen');
+    const closeBtn = document.getElementById('filtersClose');
+
+    function openFilters(){
+      filters.classList.add('is-open');
+      overlay.hidden = false;
+      requestAnimationFrame(()=> overlay.classList.add('is-open'));
+      document.body.style.overflow = 'hidden';
+      document.body.style.paddingRight = (window.innerWidth - document.documentElement.clientWidth) + 'px';
+    }
+    function closeFilters(){
+      filters.classList.remove('is-open');
+      overlay.classList.remove('is-open');
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+      setTimeout(()=> overlay.hidden = true, 180);
+    }
+    openBtn.addEventListener('click', openFilters);
+    closeBtn?.addEventListener('click', closeFilters);
+    overlay.addEventListener('click', closeFilters);
+    document.addEventListener('keydown', (e)=> { if(e.key === 'Escape') closeFilters(); });
+
+    // filtering
+    const grid = document.getElementById('grid');
+    const cards = Array.from(grid.querySelectorAll('.pcard'));
+    const minPrice = document.getElementById('minPrice');
+    const maxPrice = document.getElementById('maxPrice');
+    const applyPrice = document.getElementById('applyPrice');
+    const reset = document.getElementById('resetFilters');
+    const authorChecks = document.getElementById('authorChecks');
+    const publisherChecks = document.getElementById('publisherChecks');
+    const ageChecks = document.getElementById('ageChecks');
+    const q = document.getElementById('q');
+
+    function getChecked(container){
+      return Array.from(container.querySelectorAll('input:checked')).map(i=> i.value);
+    }
+
+    function applyAll(){
+      const min = Number(minPrice.value || 0);
+      const max = Number(maxPrice.value || 999999);
+      const authors = getChecked(authorChecks);
+      const pubs = getChecked(publisherChecks);
+      const ages = getChecked(ageChecks);
+      const query = (q.value || '').trim().toLowerCase();
+
+      cards.forEach(card=>{
+        const price = Number(card.dataset.price || 0);
+        const author = card.dataset.author || '';
+        const pub = card.dataset.publisher || '';
+        const age = card.dataset.age || '';
+        const title = (card.dataset.title || '').toLowerCase();
+
+        const okPrice = price >= min && price <= max;
+        const okAuthor = authors.length === 0 || authors.includes(author);
+        const okPub = pubs.length === 0 || pubs.includes(pub);
+        const okAge = ages.length === 0 || ages.includes(age);
+        const okQ = !query || title.includes(query) || author.toLowerCase().includes(query);
+
+        card.style.display = (okPrice && okAuthor && okPub && okAge && okQ) ? '' : 'none';
+      });
+    }
+
+    applyPrice.addEventListener('click', applyAll);
+    authorChecks.addEventListener('change', applyAll);
+    publisherChecks.addEventListener('change', applyAll);
+    ageChecks.addEventListener('change', applyAll);
+    q.addEventListener('input', applyAll);
+
+    reset.addEventListener('click', ()=>{
+      minPrice.value = 0;
+      maxPrice.value = 1000;
+      authorChecks.querySelectorAll('input').forEach(i=> i.checked = false);
+      publisherChecks.querySelectorAll('input').forEach(i=> i.checked = false);
+      ageChecks.querySelectorAll('input').forEach(i=> i.checked = false);
+      q.value = '';
+      applyAll();
+    });
+
+    const sortBy = document.getElementById('sortBy');
+    function sortCards(){
+      const mode = sortBy.value;
+      const visible = cards.filter(c => c.style.display !== 'none');
+
+      const sorted = visible.slice().sort((a,b)=>{
+        const pa = Number(a.dataset.price||0);
+        const pb = Number(b.dataset.price||0);
+        const ta = (a.dataset.title||'').toLowerCase();
+        const tb = (b.dataset.title||'').toLowerCase();
+
+        if(mode === 'price-asc') return pa - pb;
+        if(mode === 'price-desc') return pb - pa;
+        if(mode === 'title-asc') return ta.localeCompare(tb);
+        return 0;
+      });
+      sorted.forEach(el => grid.appendChild(el));
+    }
+    sortBy.addEventListener('change', sortCards);
+
+    applyAll();
+  </script>
+</body>
+</html>

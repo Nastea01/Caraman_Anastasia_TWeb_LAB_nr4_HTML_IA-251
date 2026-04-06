@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fantasy — Ronell</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../css/style.css" />
+</head>
+
+<body class="cat">
+  <header class="cat-top">
+    <a class="brand" href="../index.html" aria-label="Ronell - acasă">
+      <span class="brand__r">R</span><span class="brand__rest">onell</span>
+    </a>
+
+    <form class="search search--tight" role="search" aria-label="Caută">
+      <span class="search__icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path d="M10.5 3a7.5 7.5 0 1 0 4.78 13.29l4.21 4.21a1 1 0 0 0 1.42-1.42l-4.21-4.21A7.5 7.5 0 0 0 10.5 3Zm0 2a5.5 5.5 0 1 1 0 11 5.5 5.5 0 0 1 0-11Z"/></svg>
+      </span>
+      <input id="q" class="search__input" type="search" placeholder="Caută în fantasy..." />
+      <button class="btn btn--soft search__btn" type="submit">Caută</button>
+    </form>
+
+    <div class="cat-top__actions">
+      <button class="icon-btn" type="button" aria-label="Cont">👤</button>
+      <button class="icon-btn" type="button" aria-label="Favorite">♡</button>
+      <button class="icon-btn" type="button" aria-label="Coș">👜 <span class="badge">0</span></button>
+
+      <button class="burger2" id="filtersOpen" type="button" aria-label="Filtre">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <div class="cat-layout">
+    <aside class="filters" id="filters">
+      <div class="filters__head">
+        <h2>Filtre</h2>
+        <button class="icon-btn filters__close" id="filtersClose" type="button" aria-label="Închide filtre">✕</button>
+      </div>
+
+      <section class="fbox" aria-label="Filtru preț">
+        <h3>Preț</h3>
+        <div class="range">
+          <label class="muted" for="minPrice">De la</label>
+          <input id="minPrice" type="number" value="0" min="0" step="1" />
+          <span class="muted">lei</span>
+        </div>
+        <div class="range">
+          <label class="muted" for="maxPrice">Până la</label>
+          <input id="maxPrice" type="number" value="1000" min="0" step="1" />
+          <span class="muted">lei</span>
+        </div>
+        <button class="btn btn--primary fbtn" id="applyPrice" type="button">Aplică</button>
+      </section>
+
+      <section class="fbox" aria-label="Filtru autor">
+        <h3>Autor</h3>
+        <div class="checks" id="authorChecks">
+          <label class="check"><input type="checkbox" value="J. R. R. Tolkien"> <span>J. R. R. Tolkien</span></label>
+          <label class="check"><input type="checkbox" value="J. K. Rowling"> <span>J. K. Rowling</span></label>
+          <label class="check"><input type="checkbox" value="George R. R. Martin"> <span>George R. R. Martin</span></label>
+          <label class="check"><input type="checkbox" value="Brandon Sanderson"> <span>Brandon Sanderson</span></label>
+        </div>
+      </section>
+
+      <section class="fbox" aria-label="Filtru editură">
+        <h3>Editură</h3>
+        <div class="checks" id="publisherChecks">
+          <label class="check"><input type="checkbox" value="HarperCollins"> <span>HarperCollins</span></label>
+          <label class="check"><input type="checkbox" value="Bloomsbury"> <span>Bloomsbury</span></label>
+          <label class="check"><input type="checkbox" value="Bantam"> <span>Bantam</span></label>
+          <label class="check"><input type="checkbox" value="Tor"> <span>Tor</span></label>
+        </div>
+      </section>
+
+      <div class="filters__bottom">
+        <button class="btn btn--soft" id="resetFilters" type="button">Resetează</button>
+      </div>
+
+      <p class="filters__note">Livrare gratis: 400 lei Chișinău / 700 lei Moldova</p>
+    </aside>
+
+    <main class="cat-main">
+      <div class="cat-head">
+        <div>
+          <h1>Fantasy</h1>
+          <p>Lumi magice, aventuri epice și povești care te prind din prima.</p>
+        </div>
+
+        <div class="sort">
+          <label class="muted" for="sortBy">Sortează:</label>
+          <select id="sortBy">
+            <option value="reco">Recomandate</option>
+            <option value="price-asc">Preț ↑</option>
+            <option value="price-desc">Preț ↓</option>
+            <option value="title-asc">Titlu A→Z</option>
+          </select>
+        </div>
+      </div>
+
+      <section class="cat-grid" id="grid">
+        <article class="pcard" data-title="The Hobbit" data-price="229" data-author="J. R. R. Tolkien" data-publisher="HarperCollins">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780261102217-L.jpg"
+              alt="Coperta The Hobbit"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Hobbit</h3>
+          <p class="pcard__meta">Fantasy • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">229 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Hobbit" data-price="229" data-author="J. R. R. Tolkien" data-publisher="HarperCollins">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780261102217-L.jpg"
+              alt="Coperta The Hobbit"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Hobbit</h3>
+          <p class="pcard__meta">Fantasy • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">229 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Hobbit" data-price="229" data-author="J. R. R. Tolkien" data-publisher="HarperCollins">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780261102217-L.jpg"
+              alt="Coperta The Hobbit"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Hobbit</h3>
+          <p class="pcard__meta">Fantasy • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">229 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Hobbit" data-price="229" data-author="J. R. R. Tolkien" data-publisher="HarperCollins">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780261102217-L.jpg"
+              alt="Coperta The Hobbit"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Hobbit</h3>
+          <p class="pcard__meta">Fantasy • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">229 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Hobbit" data-price="229" data-author="J. R. R. Tolkien" data-publisher="HarperCollins">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780261102217-L.jpg"
+              alt="Coperta The Hobbit"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Hobbit</h3>
+          <p class="pcard__meta">Fantasy • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">229 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Hobbit" data-price="229" data-author="J. R. R. Tolkien" data-publisher="HarperCollins">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780261102217-L.jpg"
+              alt="Coperta The Hobbit"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Hobbit</h3>
+          <p class="pcard__meta">Fantasy • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">229 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Hobbit" data-price="229" data-author="J. R. R. Tolkien" data-publisher="HarperCollins">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780261102217-L.jpg"
+              alt="Coperta The Hobbit"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Hobbit</h3>
+          <p class="pcard__meta">Fantasy • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">229 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Hobbit" data-price="229" data-author="J. R. R. Tolkien" data-publisher="HarperCollins">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780261102217-L.jpg"
+              alt="Coperta The Hobbit"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Hobbit</h3>
+          <p class="pcard__meta">Fantasy • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">229 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Hobbit" data-price="229" data-author="J. R. R. Tolkien" data-publisher="HarperCollins">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780261102217-L.jpg"
+              alt="Coperta The Hobbit"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Hobbit</h3>
+          <p class="pcard__meta">Fantasy • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">229 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Hobbit" data-price="229" data-author="J. R. R. Tolkien" data-publisher="HarperCollins">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780261102217-L.jpg"
+              alt="Coperta The Hobbit"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Hobbit</h3>
+          <p class="pcard__meta">Fantasy • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">229 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Hobbit" data-price="229" data-author="J. R. R. Tolkien" data-publisher="HarperCollins">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780261102217-L.jpg"
+              alt="Coperta The Hobbit"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Hobbit</h3>
+          <p class="pcard__meta">Fantasy • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">229 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Hobbit" data-price="229" data-author="J. R. R. Tolkien" data-publisher="HarperCollins">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780261102217-L.jpg"
+              alt="Coperta The Hobbit"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Hobbit</h3>
+          <p class="pcard__meta">Fantasy • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">229 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Hobbit" data-price="229" data-author="J. R. R. Tolkien" data-publisher="HarperCollins">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780261102217-L.jpg"
+              alt="Coperta The Hobbit"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Hobbit</h3>
+          <p class="pcard__meta">Fantasy • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">229 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Hobbit" data-price="229" data-author="J. R. R. Tolkien" data-publisher="HarperCollins">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780261102217-L.jpg"
+              alt="Coperta The Hobbit"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Hobbit</h3>
+          <p class="pcard__meta">Fantasy • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">229 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+        <article class="pcard" data-title="The Hobbit" data-price="229" data-author="J. R. R. Tolkien" data-publisher="HarperCollins">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780261102217-L.jpg"
+              alt="Coperta The Hobbit"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Hobbit</h3>
+          <p class="pcard__meta">Fantasy • clasic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">229 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+
+        <article class="pcard" data-title="The Fellowship of the Ring" data-price="249" data-author="J. R. R. Tolkien" data-publisher="HarperCollins">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780261102354-L.jpg"
+              alt="Coperta The Fellowship of the Ring"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Fellowship of the Ring</h3>
+          <p class="pcard__meta">Fantasy • epic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">249 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+
+        <article class="pcard" data-title="Harry Potter and the Philosopher's Stone" data-price="219" data-author="J. K. Rowling" data-publisher="Bloomsbury">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780747532699-L.jpg"
+              alt="Coperta Harry Potter and the Philosopher's Stone"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">Harry Potter and the Philosopher’s Stone</h3>
+          <p class="pcard__meta">Fantasy • magie</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">219 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+
+        <article class="pcard" data-title="A Game of Thrones" data-price="279" data-author="George R. R. Martin" data-publisher="Bantam">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780553593716-L.jpg"
+              alt="Coperta A Game of Thrones"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">A Game of Thrones</h3>
+          <p class="pcard__meta">Fantasy • politică • epic</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">279 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+
+        <article class="pcard" data-title="Mistborn: The Final Empire" data-price="259" data-author="Brandon Sanderson" data-publisher="Tor">
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780765311788-L.jpg"
+              alt="Coperta Mistborn: The Final Empire"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">Mistborn: The Final Empire</h3>
+          <p class="pcard__meta">Fantasy • magie • aventură</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">259 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+
+        <article class="pcard" data-title="The Name of the Wind" data-price="269" data-author="Patrick Rothfuss" data-publisher="DAW">
+          <div class="ribbon">Top</div>
+          <div class="pcard__cover is-img">
+            <img
+              src="https://covers.openlibrary.org/b/isbn/9780756404741-L.jpg"
+              alt="Coperta The Name of the Wind"
+              loading="lazy"
+              onerror="this.closest('.pcard__cover').classList.remove('is-img'); this.remove();"
+            />
+          </div>
+          <h3 class="pcard__title">The Name of the Wind</h3>
+          <p class="pcard__meta">Fantasy • poveste • liric</p>
+          <div class="pcard__bottom">
+            <strong class="pcard__price">269 lei</strong>
+            <button class="mini-btn" type="button">În coș</button>
+          </div>
+        </article>
+      </section>
+
+      <footer class="cat-footer">
+        <span><strong><span class="brand__r">R</span>onell</strong> — spațiu delicat pentru lectură.</span>
+        <span class="muted">© 2026</span>
+      </footer>
+    </main>
+  </div>
+
+  <div class="overlay" id="overlay" hidden></div>
+
+  <script>
+    const filters = document.getElementById('filters');
+    const overlay = document.getElementById('overlay');
+    const openBtn = document.getElementById('filtersOpen');
+    const closeBtn = document.getElementById('filtersClose');
+
+    function openFilters(){
+      filters.classList.add('is-open');
+      overlay.hidden = false;
+      requestAnimationFrame(()=> overlay.classList.add('is-open'));
+      document.body.style.overflow = 'hidden';
+      document.body.style.paddingRight = (window.innerWidth - document.documentElement.clientWidth) + 'px';
+    }
+    function closeFilters(){
+      filters.classList.remove('is-open');
+      overlay.classList.remove('is-open');
+      document.body.style.overflow = '';
+      document.body.style.paddingRight = '';
+      setTimeout(()=> overlay.hidden = true, 180);
+    }
+    openBtn.addEventListener('click', openFilters);
+    closeBtn?.addEventListener('click', closeFilters);
+    overlay.addEventListener('click', closeFilters);
+    document.addEventListener('keydown', (e)=> { if(e.key === 'Escape') closeFilters(); });
+
+    const grid = document.getElementById('grid');
+    const cards = Array.from(grid.querySelectorAll('.pcard'));
+    const minPrice = document.getElementById('minPrice');
+    const maxPrice = document.getElementById('maxPrice');
+    const applyPrice = document.getElementById('applyPrice');
+    const reset = document.getElementById('resetFilters');
+    const authorChecks = document.getElementById('authorChecks');
+    const publisherChecks = document.getElementById('publisherChecks');
+    const q = document.getElementById('q');
+
+    function getChecked(container){
+      return Array.from(container.querySelectorAll('input:checked')).map(i=> i.value);
+    }
+
+    function applyAll(){
+      const min = Number(minPrice.value || 0);
+      const max = Number(maxPrice.value || 999999);
+      const authors = getChecked(authorChecks);
+      const pubs = getChecked(publisherChecks);
+      const query = (q.value || '').trim().toLowerCase();
+
+      cards.forEach(card=>{
+        const price = Number(card.dataset.price || 0);
+        const author = card.dataset.author || '';
+        const pub = card.dataset.publisher || '';
+        const title = (card.dataset.title || '').toLowerCase();
+
+        const okPrice = price >= min && price <= max;
+        const okAuthor = authors.length === 0 || authors.includes(author);
+        const okPub = pubs.length === 0 || pubs.includes(pub);
+        const okQ = !query || title.includes(query) || author.toLowerCase().includes(query);
+
+        card.style.display = (okPrice && okAuthor && okPub && okQ) ? '' : 'none';
+      });
+    }
+
+    applyPrice.addEventListener('click', applyAll);
+    authorChecks.addEventListener('change', applyAll);
+    publisherChecks.addEventListener('change', applyAll);
+    q.addEventListener('input', applyAll);
+
+    reset.addEventListener('click', ()=>{
+      minPrice.value = 0;
+      maxPrice.value = 1000;
+      authorChecks.querySelectorAll('input').forEach(i=> i.checked = false);
+      publisherChecks.querySelectorAll('input').forEach(i=> i.checked = false);
+      q.value = '';
+      applyAll();
+    });
+
+    const sortBy = document.getElementById('sortBy');
+    function sortCards(){
+      const mode = sortBy.value;
+      const visible = cards.filter(c => c.style.display !== 'none');
+
+      const sorted = visible.slice().sort((a,b)=>{
+        const pa = Number(a.dataset.price||0);
+        const pb = Number(b.dataset.price||0);
+        const ta = (a.dataset.title||'').toLowerCase();
+        const tb = (b.dataset.title||'').toLowerCase();
+
+        if(mode === 'price-asc') return pa - pb;
+        if(mode === 'price-desc') return pb - pa;
+        if(mode === 'title-asc') return ta.localeCompare(tb);
+        return 0;
+      });
+      sorted.forEach(el => grid.appendChild(el));
+    }
+    sortBy.addEventListener('change', sortCards);
+
+    applyAll();
+  </script>
+</body>
+</html>
